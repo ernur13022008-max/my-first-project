@@ -141,6 +141,10 @@ ENTRANCE = {
     "wipe":    (22, 8, ent_wipe("wipe(left)")),
     "wipe-up": (22, 4, ent_wipe("wipe(down)")),
 }
+# HTML-only motions (word reveals, drawn lines, flips...) fall back to the closest PowerPoint effect
+for html_name, ppt_name in {"words": "up", "lines": "wipe", "stagger": "up", "draw": "wipe", "develop": "up",
+                            "flip": "up", "swing": "left", "converge": "zoom", "drop": "zoom"}.items():
+    ENTRANCE.setdefault(html_name, ENTRANCE[ppt_name])
 
 def effect_par(ids, spid, preset, cls, sub, delay, grp, body_fn, repeat=""):
     cid = ids()

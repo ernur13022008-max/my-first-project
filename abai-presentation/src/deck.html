@@ -28,6 +28,7 @@
   --ease: cubic-bezier(.2, .8, .2, 1);
   --ease-io: cubic-bezier(.76, 0, .2, 1);
   --gold-grad: linear-gradient(180deg, #fff3cf 0%, #f2d38b 34%, #c9984a 60%, #f5dc9b 80%, #a87a35 100%);
+  --glint-band: linear-gradient(105deg, rgba(255, 251, 235, 0) 42%, rgba(255, 251, 235, .95) 50%, rgba(255, 251, 235, 0) 58%);
   --carpet: url({{IMG:carpet.jpg}});
   --med: url({{IMG:medallion.png}});
   --portrait: url({{IMG:portrait.jpg}});
@@ -115,7 +116,7 @@ body { font-family: var(--sans); -webkit-font-smoothing: antialiased; text-rende
 @keyframes a-right { from { opacity: 0; translate: 90px 0; filter: blur(8px); } }
 /* per-letter reveal for the big title (letters are wrapped by the script) */
 .letters .ch { display: inline-block; }
-.slide.play .letters .ch { animation: a-letter 1.3s var(--ease) both; animation-delay: calc(var(--t, 0s) + var(--i) * 110ms); }
+.slide.play .letters .ch { animation: a-letter 1.3s var(--ease) both, glint 7.5s ease-in-out infinite; animation-delay: calc(var(--t, 0s) + var(--i) * 110ms), calc(var(--t, 0s) + 2s + var(--i) * 70ms); }
 @keyframes a-letter { from { opacity: 0; translate: 0 .32em; scale: 1.12; filter: blur(14px); } }
 /* ambient loops */
 .spin { animation: spin 140s linear infinite; }
@@ -130,7 +131,7 @@ body { font-family: var(--sans); -webkit-font-smoothing: antialiased; text-rende
 .arch { padding: 11px; border-radius: 260px 260px 14px 14px; background: linear-gradient(160deg, #f6dfa4, #b9873e 40%, #f3d58f 70%, #8f6527); box-shadow: 0 40px 90px rgba(0, 0, 0, .6), 0 0 70px rgba(216, 178, 110, .25); }
 .arch .in { width: 100%; height: 100%; border-radius: 250px 250px 6px 6px; overflow: hidden; border: 3px solid #120f1c; background: var(--portrait) 50% 18% / cover no-repeat; }
 .s1 .abai { left: 128px; top: 262px; font: 700 262px/.9 var(--display); letter-spacing: .02em; filter: drop-shadow(0 6px 34px rgba(216, 178, 110, .30)); }
-.s1 .abai .ch, .s10 .thanks .ch { background: var(--gold-grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.s1 .abai .ch, .s10 .thanks .ch { background-image: var(--glint-band), var(--gold-grad); background-size: 300% 100%, 100% 100%; background-repeat: no-repeat; background-position: 160% 0, 0 0; -webkit-background-clip: text; background-clip: text; color: transparent; }
 .s1 .sur { left: 140px; top: 525px; font: 600 80px/1 var(--display); letter-spacing: .11em; color: var(--cream); }
 .s1 .dates { left: 142px; top: 655px; display: flex; align-items: center; gap: 26px; font: 600 54px/1 var(--display); color: var(--gold-hi); }
 .s1 .dates i { width: 120px; height: 1px; background: linear-gradient(90deg, transparent, var(--gold), transparent); position: relative; }
@@ -311,9 +312,86 @@ body { font-family: var(--sans); -webkit-font-smoothing: antialiased; text-rende
 .credits .box > button { appearance: none; border: 1px solid var(--gold); background: transparent; color: var(--cream); border-radius: 18px; padding: 9px 18px; font: 600 13px/1 var(--sans); cursor: pointer; }
 .credits .box > button:focus-visible { outline: 2px solid var(--gold-hi); outline-offset: 2px; }
 
+/* ---------- motion v2: word reveals, drawn lines, Morph, glints, parallax ---------- */
+[data-a="words"], [data-a="lines"], [data-a="stagger"], [data-a="draw"] { --an: none; }
+[data-a="develop"] { --an: a-up; }
+[data-a="flip"] { --an: a-flip; transform-origin: 0 50%; }
+[data-a="swing"] { --an: a-swing; }
+[data-a="converge"] { --an: a-converge; }
+[data-a="drop"] { --an: a-drop; }
+@keyframes a-flip { from { opacity: 0; transform: perspective(1500px) rotateY(-72deg); filter: brightness(.35); } }
+@keyframes a-swing { 0% { opacity: 0; rotate: -80deg; translate: -150px 90px; } 55% { opacity: 1; rotate: -19deg; translate: 0 0; } 74% { rotate: -31deg; } 88% { rotate: -25.5deg; } 100% { rotate: -27deg; } }
+@keyframes a-converge { 0% { opacity: 0; translate: var(--fx, 0px) var(--fy, 0px); scale: .5; filter: blur(10px); } 65% { opacity: 1; filter: blur(0); } }
+@keyframes a-drop { 0% { opacity: 0; scale: 1.6; rotate: 14deg; filter: blur(8px); } 60% { opacity: 1; scale: .96; filter: blur(0); } }
+/* titles appear word by word */
+.words .w { display: inline-block; }
+.slide.play .words .w { animation: a-word 1.05s var(--ease) both; animation-delay: calc(var(--t, 0s) + var(--i) * 80ms); }
+@keyframes a-word { from { opacity: 0; translate: 0 .5em; filter: blur(10px); } }
+.words em, .words .em, .words.gold { background: none !important; color: var(--cream); padding-right: 0; }
+.words .w.gw { background-image: var(--glint-band), var(--gold-grad); background-size: 300% 100%, 100% 100%; background-repeat: no-repeat; background-position: 160% 0, 0 0; -webkit-background-clip: text; background-clip: text; color: transparent; padding: .1em .12em .22em .02em; margin: -.1em -.12em -.22em -.02em; }
+.slide.play .words .w.gw { animation: a-word 1.05s var(--ease) both, glint 8s ease-in-out infinite; animation-delay: calc(var(--t, 0s) + var(--i) * 80ms), calc(var(--t, 0s) + 2.2s + var(--i) * 90ms); }
+/* the poem appears line by line */
+.lines .ln { display: block; }
+.slide.play .lines .ln { animation: a-line 1.2s var(--ease) both; animation-delay: calc(var(--t, 0s) + var(--i) * 240ms); }
+@keyframes a-line { from { opacity: 0; translate: -34px 0; filter: blur(6px); clip-path: inset(-30% 100% -30% -5%); } to { clip-path: inset(-30% -10% -30% -5%); } }
+/* lists and rows arrive one after another */
+.slide.play .stagger .stg { animation: a-stg .9s var(--ease) both; animation-delay: calc(var(--t, 0s) + var(--i) * 110ms); }
+@keyframes a-stg { from { opacity: 0; translate: var(--sx, 0px) var(--sy, 24px); filter: blur(6px); } }
+/* East-West lines are drawn from each name to Abai */
+.slide.play .lines8 path { stroke-dasharray: 1; animation: a-draw 1.2s var(--ease) both; animation-delay: calc(var(--t, 0s) + var(--i) * 80ms); }
+@keyframes a-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+.slide.play .lines8 circle { transform-box: fill-box; transform-origin: center; animation: a-dot .6s var(--ease) both; animation-delay: calc(var(--t, 0s) + var(--i) * 80ms); }
+@keyframes a-dot { from { opacity: 0; scale: 0; } }
+/* timeline: a spark runs along the line, every year sends a ripple */
+.tl-comet { left: 140px; top: 653px; width: 14px; height: 14px; border-radius: 50%; background: radial-gradient(circle, #fff 0 28%, #f6dfa4 55%, rgba(246, 223, 164, 0) 72%); box-shadow: 0 0 26px 9px rgba(246, 223, 164, .55); opacity: 0; pointer-events: none; }
+.slide.play .tl-comet { animation: a-comet 1.6s var(--ease) .5s both; }
+@keyframes a-comet { 0% { opacity: 0; translate: 0 0; } 6% { opacity: 1; } 88% { opacity: 1; } 100% { opacity: 0; translate: 1640px 0; } }
+.node .dot { position: relative; }
+.node .dot::after { content: ""; position: absolute; inset: -3px; border-radius: 50%; border: 2px solid var(--gold-hi); opacity: 0; pointer-events: none; }
+.slide.play .node .dot::after { animation: a-ping 1.5s ease-out both; animation-delay: calc(var(--t, 0s) + .4s); }
+@keyframes a-ping { from { opacity: .95; scale: .6; } to { opacity: 0; scale: 3.4; } }
+/* an old photograph "develops" */
+.slide.play [data-a="develop"] img { animation: a-develop 2.8s ease-out both; animation-delay: calc(var(--t, 0s) + .15s); }
+@keyframes a-develop { 0% { filter: sepia(1) brightness(2) contrast(.4) blur(6px); scale: 1.08; } 55% { filter: sepia(.45) brightness(1.15) contrast(.9) blur(1px); } }
+/* light sweeping across gold lettering */
+.glint { background-image: var(--glint-band), var(--gold-grad); background-size: 300% 100%, 100% 100%; background-repeat: no-repeat; background-position: 160% 0, 0 0; }
+.slide.play .glint:not(.a) { animation: glint 8s ease-in-out infinite; animation-delay: calc(var(--t, 0s) + 2.4s); }
+.slide.play .a.glint { animation: var(--an) var(--du, 1.1s) var(--ease) var(--t, 0s) both, glint 8s ease-in-out calc(var(--t, 0s) + 2s) infinite; }
+@keyframes glint { 0% { background-position: 160% 0, 0 0; } 32%, 100% { background-position: -60% 0, 0 0; } }
+/* "complete human": the centre breathes once the three circles meet */
+.slide.play .core.a { animation: a-zoom 1.1s var(--ease) var(--t, 0s) both, a-corepulse 3.4s ease-in-out calc(var(--t, 0s) + 1.3s) infinite; }
+@keyframes a-corepulse { 50% { text-shadow: 0 0 34px rgba(246, 223, 164, 1), 0 0 10px rgba(255, 255, 255, .85), 0 2px 6px rgba(0, 0, 0, .7); } }
+/* living background: breathing halo, turning rays, gentle parallax */
+.slide.is-active .med .halo { animation: a-halo 4.5s ease-in-out infinite alternate; }
+@keyframes a-halo { from { opacity: .6; } to { opacity: 1; } }
+.slide.is-active .rays { animation: spin 260s linear infinite; }
+.slide .bg, .slide .kb { transform: translate3d(calc(var(--mx, 0) * -16px), calc(var(--my, 0) * -11px), 0) scale(1.025); transition: transform 1.6s cubic-bezier(.2, .7, .2, 1); }
+.exp .slide .bg, .exp .slide .kb { transform: none; }
+/* Morph: shared objects glide, the old slide dissolves, then the new slide plays */
+.slide.morph-out { z-index: 3 !important; }
+.slide.hold .a:not(.morphing) { opacity: 0; }
+.slide.play .a.morphing { animation: none !important; }
+
+/* ---------- slide overview ---------- */
+.overview { position: fixed; inset: 0; z-index: 55; overflow: auto; background: rgba(4, 5, 12, .94); padding: calc(18px + env(safe-area-inset-top, 0px)) max(16px, env(safe-area-inset-right, 0px)) calc(24px + env(safe-area-inset-bottom, 0px)) max(16px, env(safe-area-inset-left, 0px)); }
+.ov-box { max-width: 1480px; margin: 0 auto; }
+.ov-head { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 16px; }
+.ov-head h2 { margin: 0; font: 600 32px/1.1 var(--display); color: var(--gold-hi); }
+.ov-head button { appearance: none; border: 1px solid var(--gold); background: transparent; color: var(--cream); border-radius: 18px; padding: 9px 18px; font: 600 13px/1 var(--sans); cursor: pointer; }
+.ov-head button:focus-visible { outline: 2px solid var(--gold-hi); outline-offset: 2px; }
+.ov-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 250px), 1fr)); gap: 16px; }
+.ov-item { appearance: none; display: block; width: 100%; padding: 0; overflow: hidden; text-align: left; cursor: pointer; border-radius: 10px; border: 1px solid rgba(216, 178, 110, .3); background: var(--ink-2); color: var(--cream); transition: border-color .25s, transform .25s; }
+.ov-item:hover, .ov-item:focus-visible { border-color: var(--gold-hi); transform: translateY(-3px); outline: none; box-shadow: 0 0 0 2px rgba(246, 223, 164, .35); }
+.ov-item.cur { border-color: var(--gold); }
+.ov-frame { position: relative; width: 100%; aspect-ratio: 16 / 9; overflow: hidden; }
+.ov-slide { position: absolute !important; left: 0; top: 0; width: 1920px; height: 1080px; transform-origin: 0 0; visibility: visible !important; pointer-events: none; }
+.ov-slide, .ov-slide *, .ov-slide *::before, .ov-slide *::after { animation: none !important; transition: none !important; }
+.ov-cap { display: flex; gap: 10px; padding: 10px 12px 12px; font: 600 13px/1.35 var(--sans); letter-spacing: .02em; }
+.ov-cap b { color: var(--gold); font-weight: 600; font-variant-numeric: tabular-nums; }
+
 /* ---------- export mode (used to render the PowerPoint layers) ---------- */
 .exp #viewport { padding: 0; }
-.exp .hud, .exp .progress, .exp .hint, .exp .curtain, .exp .iris-ring, .exp .credits { display: none !important; }
+.exp .hud, .exp .progress, .exp .hint, .exp .curtain, .exp .iris-ring, .exp .credits, .exp .overview { display: none !important; }
 .exp *, .exp *::before, .exp *::after { animation: none !important; transition: none !important; }
 .exp #stage { box-shadow: none; }
 .iso-bg .slide.is-active .pp { visibility: hidden !important; }
@@ -327,8 +405,8 @@ body { font-family: var(--sans); -webkit-font-smoothing: antialiased; text-rende
 html.iso-el, html.iso-el body { background: transparent !important; }
 
 @media (prefers-reduced-motion: reduce) {
-  .spin, .slide .kb, .slide.play .ripples i, .slide.play .songs .eq i { animation: none !important; }
-  .slide.play .a, .slide.play .letters .ch { animation-duration: .01s !important; animation-delay: 0s !important; }
+  *, *::before, *::after { animation-duration: .01s !important; animation-delay: 0s !important; animation-iteration-count: 1 !important; }
+  .tl-comet, .node .dot::after { display: none !important; }
 }
 </style>
 <!--ARTIFACT-HEAD-END-->
@@ -358,12 +436,12 @@ html.iso-el, html.iso-el body { background: transparent !important; }
   <div class="pp shade"><div class="frame" style="position:absolute"><i></i><i></i><i></i><i></i></div></div>
   <div class="pp med" data-a="fade" data-pp-name="!!medallion" data-pp-shared="medallion" data-pp-loop="spin" style="--w:150px;left:1716px;top:52px"><div class="halo"></div><div class="ring"></div><div class="disc spin"></div></div>
   <p class="pp eyebrow a" data-a="up" style="left:140px;top:118px;--t:.15s">Өмірбаян</p>
-  <h2 class="pp h2 a" data-a="up" style="left:136px;top:150px;width:1000px;--t:.3s">Шыңғыстау баурайында <em>туған дана</em></h2>
+  <h2 class="pp h2 a" data-a="words" style="left:136px;top:150px;width:1000px;--t:.3s">Шыңғыстау баурайында <em>туған дана</em></h2>
   <div class="pp fact a" data-a="up" style="left:140px;top:420px;width:900px;--t:.6s"><b>ТУҒАН ЖЕРІ</b><span>1845 жылы 10 тамызда Семей өңіріндегі Шыңғыстау баурайында дүниеге келген.</span></div>
   <div class="pp fact a" data-a="up" style="left:140px;top:548px;width:900px;--t:.8s"><b>ЕСІМІ</b><span>Шын есімі — Ибраһим. Әжесі Зере еркелетіп «Абай» деп атап кеткен.</span></div>
   <div class="pp fact a" data-a="up" style="left:140px;top:676px;width:900px;--t:1s"><b>ӘУЛЕТІ</b><span>Әкесі — аға сұлтан Құнанбай Өскенбайұлы, анасы — Ұлжан.</span></div>
   <div class="pp fact a" data-a="up" style="left:140px;top:766px;width:900px;--t:1.2s"><b>БІЛІМІ</b><span>Семейдегі Ахмет Риза медресесінде оқып, араб, парсы тілдерін меңгерді. 13 жасынан әкесі оны ел басқару ісіне баулыды.</span></div>
-  <figure class="pp ph a" data-a="up" data-pp-split="1" style="left:1222px;top:208px;width:500px;height:668px;--t:.45s;--du:1.3s"><img class="photo" src="{{IMG:abai_photo.jpg}}" alt="Абайдың фотосуреті"><figcaption>Абайдың сирек фотосуреттерінің бірі</figcaption></figure>
+  <figure class="pp ph a" data-a="develop" data-pa="up" data-pp-split="1" style="left:1222px;top:208px;width:500px;height:668px;--t:.45s;--du:1.3s"><img class="photo" src="{{IMG:abai_photo.jpg}}" alt="Абайдың фотосуреті"><figcaption>Абайдың сирек фотосуреттерінің бірі</figcaption></figure>
   <p class="pp cap a" data-a="fade" style="left:1222px;top:906px;width:500px;--t:1.4s">Фондағы сурет: Жидебай, Шыңғыстау өңірі</p>
   <aside class="notes">Абай 1845 жылы 10 тамызда Семей өңіріндегі Шыңғыстау баурайында дүниеге келген. Азан шақырып қойған есімі — Ибраһим, ал әжесі Зере оны еркелетіп «Абай» деп атап кеткен. Әкесі Құнанбай Өскенбайұлы — аға сұлтан, ел басқарған ықпалды тұлға, анасы — Ұлжан. Абай Семейдегі Ахмет Риза медресесінде оқып, араб және парсы тілдерін меңгерді, Шығыс классиктерін түпнұсқадан оқыды. 13 жасынан әкесі оны ел басқару ісіне баулыды.</aside>
 </section>
@@ -373,17 +451,18 @@ html.iso-el, html.iso-el body { background: transparent !important; }
   <div class="bg"><div class="tex" style="opacity:.05"></div><div class="vignette"></div><div class="frame"><i></i><i></i><i></i><i></i></div></div>
   <div class="pp med" data-a="fade" data-pp-name="!!medallion" data-pp-shared="medallion" data-pp-loop="spin" style="--w:150px;left:1716px;top:52px"><div class="halo"></div><div class="ring"></div><div class="disc spin"></div></div>
   <p class="pp eyebrow a" data-a="up" style="left:140px;top:118px;--t:.15s">Өмір жолы</p>
-  <h2 class="pp h2 a" data-a="up" style="left:136px;top:150px;--t:.3s">Өмір <em>белестері</em></h2>
-  <figure class="pp stamp a" data-a="zoom" style="left:1356px;top:104px;width:300px;--t:2.2s"><img src="{{IMG:stamp_1965.jpg}}" alt="КСРО пошта маркасы, 1965, Абай Құнанбаев"><figcaption>КСРО маркасы, 1965</figcaption></figure>
+  <h2 class="pp h2 a" data-a="words" style="left:136px;top:150px;--t:.3s">Өмір <em>белестері</em></h2>
+  <figure class="pp stamp a" data-a="drop" data-pa="zoom" style="left:1356px;top:104px;width:300px;--t:2.2s"><img src="{{IMG:stamp_1965.jpg}}" alt="КСРО пошта маркасы, 1965, Абай Құнанбаев"><figcaption>КСРО маркасы, 1965</figcaption></figure>
   <svg class="pp tl-line a" data-a="wipe" style="--t:.5s;--du:1.6s" viewBox="0 0 1640 24" aria-hidden="true"><defs><linearGradient id="tlg" x1="0" x2="1"><stop offset="0" stop-color="#d8b26e" stop-opacity="0"/><stop offset=".06" stop-color="#d8b26e"/><stop offset=".94" stop-color="#d8b26e"/><stop offset="1" stop-color="#d8b26e" stop-opacity="0"/></linearGradient></defs><rect x="0" y="11" width="1640" height="2" fill="url(#tlg)"/><rect x="2" y="6" width="9" height="9" transform="rotate(45 6.5 10.5)" fill="none" stroke="#d8b26e" stroke-width="1.5"/><rect x="1629" y="6" width="9" height="9" transform="rotate(45 1633.5 10.5)" fill="none" stroke="#d8b26e" stroke-width="1.5"/></svg>
-  <div class="pp node up a" data-a="up" style="left:130px;--t:.8s"><div class="yr gold">1845</div><div class="tx">Шыңғыстау баурайында дүниеге келді</div><div class="stem"></div><div class="dot"></div></div>
-  <div class="pp node dn a" data-a="up" style="left:319px;--t:.95s"><div class="yr gold">1855</div><div class="tx">Семейдегі Ахмет Риза медресесінде оқыды</div><div class="stem"></div><div class="dot"></div></div>
-  <div class="pp node up a" data-a="up" style="left:507px;--t:1.1s"><div class="yr gold">1875</div><div class="tx">Қасқабұлақ болысының болысы болып сайланды</div><div class="stem"></div><div class="dot"></div></div>
-  <div class="pp node dn a" data-a="up" style="left:696px;--t:1.25s"><div class="yr gold">1886</div><div class="tx">«Жаз», «Ғылым таппай мақтанба» өлеңдерін жазды</div><div class="stem"></div><div class="dot"></div></div>
-  <div class="pp node up a" data-a="up" style="left:884px;--t:1.4s"><div class="yr gold">1890</div><div class="tx">«Қара сөздерін» жаза бастады (1890–1898)</div><div class="stem"></div><div class="dot"></div></div>
-  <div class="pp node dn a" data-a="up" style="left:1073px;--t:1.55s"><div class="yr gold">1904</div><div class="tx">6 шілдеде дүниеден өтті, Жидебайда жерленді</div><div class="stem"></div><div class="dot"></div></div>
-  <div class="pp node up a" data-a="up" style="left:1261px;--t:1.7s"><div class="yr gold">1909</div><div class="tx">Петербургте тұңғыш өлеңдер жинағы басылды</div><div class="stem"></div><div class="dot"></div></div>
-  <div class="pp node dn a" data-a="up" style="left:1450px;--t:1.85s"><div class="yr gold">1995</div><div class="tx">ЮНЕСКО шешімімен 150 жылдығы әлемде аталды</div><div class="stem"></div><div class="dot"></div></div>
+  <i class="tl-comet" aria-hidden="true"></i>
+  <div class="pp node up a" data-a="up" style="left:130px;--t:.8s"><div class="yr gold glint">1845</div><div class="tx">Шыңғыстау баурайында дүниеге келді</div><div class="stem"></div><div class="dot"></div></div>
+  <div class="pp node dn a" data-a="up" style="left:319px;--t:.95s"><div class="yr gold glint">1855</div><div class="tx">Семейдегі Ахмет Риза медресесінде оқыды</div><div class="stem"></div><div class="dot"></div></div>
+  <div class="pp node up a" data-a="up" style="left:507px;--t:1.1s"><div class="yr gold glint">1875</div><div class="tx">Қасқабұлақ болысының болысы болып сайланды</div><div class="stem"></div><div class="dot"></div></div>
+  <div class="pp node dn a" data-a="up" style="left:696px;--t:1.25s"><div class="yr gold glint">1886</div><div class="tx">«Жаз», «Ғылым таппай мақтанба» өлеңдерін жазды</div><div class="stem"></div><div class="dot"></div></div>
+  <div class="pp node up a" data-a="up" style="left:884px;--t:1.4s"><div class="yr gold glint">1890</div><div class="tx">«Қара сөздерін» жаза бастады (1890–1898)</div><div class="stem"></div><div class="dot"></div></div>
+  <div class="pp node dn a" data-a="up" style="left:1073px;--t:1.55s"><div class="yr gold glint">1904</div><div class="tx">6 шілдеде дүниеден өтті, Жидебайда жерленді</div><div class="stem"></div><div class="dot"></div></div>
+  <div class="pp node up a" data-a="up" style="left:1261px;--t:1.7s"><div class="yr gold glint">1909</div><div class="tx">Петербургте тұңғыш өлеңдер жинағы басылды</div><div class="stem"></div><div class="dot"></div></div>
+  <div class="pp node dn a" data-a="up" style="left:1450px;--t:1.85s"><div class="yr gold glint">1995</div><div class="tx">ЮНЕСКО шешімімен 150 жылдығы әлемде аталды</div><div class="stem"></div><div class="dot"></div></div>
   <aside class="notes">Абайдың өмір жолындағы негізгі белестер. 1845 жылы Шыңғыстауда дүниеге келді. 1855 жылдан Семейдегі Ахмет Риза медресесінде оқыды. 1875 жылы Қасқабұлақ болысының болысы болып сайланды. 1886 жылы «Жаз», «Ғылым таппай мақтанба» өлеңдерін жазды. 1890 жылдан бастап «Қара сөздерін» жазды. 1904 жылы 6 шілдеде дүниеден өтіп, Жидебайда жерленді. 1909 жылы Петербургте тұңғыш өлеңдер жинағы басылды. 1995 жылы ЮНЕСКО шешімімен ақынның 150 жылдығы бүкіл әлемде аталып өтті. Суреттегі — 1965 жылғы КСРО пошта маркасы.</aside>
 </section>
 
@@ -393,13 +472,13 @@ html.iso-el, html.iso-el body { background: transparent !important; }
   <div class="pp med" data-a="fade" data-pp-name="!!medallion" data-pp-shared="medallion" data-pp-loop="spin" style="--w:150px;left:1716px;top:52px"><div class="halo"></div><div class="ring"></div><div class="disc spin"></div></div>
   <figure class="pp ph a" data-a="up" data-pp-split="1" style="left:140px;top:150px;width:560px;height:760px;--t:.2s;--du:1.3s"><img class="photo" src="{{IMG:ornate_book.jpg}}" alt="Мұқабасында Абай бейнесі бар кітап" style="object-position:42% 45%;scale:1.18"><figcaption>Абай кітабы. Қазақстанның Орталық мемлекеттік музейі</figcaption></figure>
   <p class="pp eyebrow a" data-a="up" style="left:820px;top:150px;--t:.3s">Ақын</p>
-  <h2 class="pp h2 a" data-a="up" style="left:816px;top:182px;--t:.45s">Сөз <em>зергері</em></h2>
-  <blockquote class="pp quote4 a" data-a="wipe" style="left:820px;top:318px;width:960px;--t:.75s;--du:1.6s">Мен жазбаймын өлеңді ермек үшін,<br>Жоқ-барды, ертегіні термек үшін.<br>Көкірегі сезімді, тілі орамды,<br>Жаздым үлгі жастарға бермек үшін.<cite>Абай</cite></blockquote>
+  <h2 class="pp h2 a" data-a="words" style="left:816px;top:182px;--t:.45s">Сөз <em>зергері</em></h2>
+  <blockquote class="pp quote4 a" data-a="lines" data-pa="wipe" style="left:820px;top:318px;width:960px;--t:.75s;--du:1.6s">Мен жазбаймын өлеңді ермек үшін,<br>Жоқ-барды, ертегіні термек үшін.<br>Көкірегі сезімді, тілі орамды,<br>Жаздым үлгі жастарға бермек үшін.<cite>Абай</cite></blockquote>
   <div class="pp stat-rule a" data-a="wipe" style="left:820px;top:640px;width:960px;--t:1.2s"></div>
-  <div class="pp stat a" data-a="up" style="left:820px;top:668px;--t:1.35s"><div class="n gold" data-count="170" data-suffix="+">170+</div><div class="l"><b>өлең</b>лирика, сатира, толғау</div></div>
-  <div class="pp stat a" data-a="up" style="left:1092px;top:668px;--t:1.5s"><div class="n gold" data-count="56">56</div><div class="l"><b>аударма</b>Пушкиннен Гётеге дейін</div></div>
-  <div class="pp stat a" data-a="up" style="left:1318px;top:668px;--t:1.65s"><div class="n gold" data-count="3">3</div><div class="l"><b>поэма</b>«Масғұт», «Ескендір», «Әзім әңгімесі»</div></div>
-  <div class="pp stat a" data-a="up" style="left:1556px;top:668px;width:224px;--t:1.8s"><div class="n gold" data-count="20" data-suffix="+">20+</div><div class="l"><b>ән</b>сөзі мен әні өзінікі</div></div>
+  <div class="pp stat a" data-a="up" style="left:820px;top:668px;--t:1.35s"><div class="n gold glint" data-count="170" data-suffix="+">170+</div><div class="l"><b>өлең</b>лирика, сатира, толғау</div></div>
+  <div class="pp stat a" data-a="up" style="left:1092px;top:668px;--t:1.5s"><div class="n gold glint" data-count="56">56</div><div class="l"><b>аударма</b>Пушкиннен Гётеге дейін</div></div>
+  <div class="pp stat a" data-a="up" style="left:1318px;top:668px;--t:1.65s"><div class="n gold glint" data-count="3">3</div><div class="l"><b>поэма</b>«Масғұт», «Ескендір», «Әзім әңгімесі»</div></div>
+  <div class="pp stat a" data-a="up" style="left:1556px;top:668px;width:224px;--t:1.8s"><div class="n gold glint" data-count="20" data-suffix="+">20+</div><div class="l"><b>ән</b>сөзі мен әні өзінікі</div></div>
   <p class="pp seasons a" data-a="up" style="left:820px;top:934px;width:960px;--t:2s">Табиғат лирикасы: <em>«Жаз»</em>, <em>«Күз»</em>, <em>«Қыс»</em>, <em>«Жазғытұры»</em></p>
   <aside class="notes">Абай — сөз зергері. Ол 170-тен астам өлең жазды, 56 аударма жасады, «Масғұт», «Ескендір», «Әзім әңгімесі» поэмаларын жазды және 20-дан астам ән шығарды. «Мен жазбаймын өлеңді ермек үшін» деген жолдар — оның ақындық ұстанымы: өлең — жастарға үлгі беретін, ой салатын құрал. «Жаз», «Күз», «Қыс», «Жазғытұры» сияқты табиғат лирикасы қазақ поэзиясына жаңа бейнелілік әкелді.</aside>
 </section>
@@ -411,8 +490,8 @@ html.iso-el, html.iso-el body { background: transparent !important; }
   <div class="pp shade"><div class="frame" style="position:absolute"><i></i><i></i><i></i><i></i></div></div>
   <div class="pp med" data-a="fade" data-pp-name="!!medallion" data-pp-shared="medallion" data-pp-loop="spin" style="--w:150px;left:1716px;top:52px"><div class="halo"></div><div class="ring"></div><div class="disc spin"></div></div>
   <p class="pp eyebrow a" data-a="up" style="left:990px;top:118px;--t:.15s">Философ</p>
-  <h2 class="pp h2 a" data-a="up" style="left:986px;top:150px;--t:.3s"><em>Қара</em> сөздер</h2>
-  <div class="pp big45 gold a" data-a="zoom" style="left:982px;top:300px;--t:.55s;--du:1.4s" data-count="45">45</div>
+  <h2 class="pp h2 a" data-a="words" style="left:986px;top:150px;--t:.3s"><em>Қара</em> сөздер</h2>
+  <div class="pp big45 gold glint a" data-a="zoom" style="left:982px;top:300px;--t:.55s;--du:1.4s" data-count="45">45</div>
   <div class="pp big45-side a" data-a="left" style="left:1330px;top:356px;--t:.85s">қара сөз<small>1890–1898 жылдары жазылған</small></div>
   <p class="pp lead a" data-a="up" style="left:990px;top:592px;width:790px;--t:1.05s">Білім, еңбек, адамгершілік пен ұлт тағдыры туралы философиялық толғаныстар. Шығарма әлемнің көптеген тілдеріне аударылған.</p>
   <div class="pp qcard a" data-a="up" style="left:990px;top:770px;--t:1.3s"><p>Адамның адамшылығы — ақыл, ғылым, жақсы ата, жақсы ана, жақсы құрбы, жақсы ұстаздан болады.</p><cite>Қара сөздер</cite></div>
@@ -422,31 +501,31 @@ html.iso-el, html.iso-el body { background: transparent !important; }
 </section>
 
 <!-- ================= 6 ================= -->
-<section class="slide s6" id="s6" data-title="Толық адам" data-tr="zoom" data-ppt-tr="morph" aria-roledescription="слайд" aria-label="6 / 10">
+<section class="slide s6" id="s6" data-title="Толық адам" data-tr="push" data-ppt-tr="morph" aria-roledescription="слайд" aria-label="6 / 10">
   <div class="bg"><div class="tex" style="opacity:.045"></div><div class="vignette"></div><div class="frame"><i></i><i></i><i></i><i></i></div></div>
   <div class="pp med" data-a="fade" data-pp-name="!!medallion" data-pp-shared="medallion" data-pp-loop="spin" style="--w:150px;left:1716px;top:52px"><div class="halo"></div><div class="ring"></div><div class="disc spin"></div></div>
   <p class="pp eyebrow center a" data-a="up" style="top:104px;--t:.15s">Абай ілімі</p>
-  <h2 class="pp h2 center a" data-a="up" style="top:136px;--t:.3s">Толық <em>адам</em></h2>
-  <p class="pp sub6 center a" data-a="up" style="top:252px;--t:.5s">«Бес нәрседен қашық бол, бес нәрсеге асық бол, адам болам десеңіз»</p>
-  <div class="pp circ c-aqyl a" data-a="zoom" style="left:780px;top:336px;--t:.8s;--du:1.3s"><span style="translate:0 -70px">Нұрлы ақыл</span></div>
-  <div class="pp circ c-qairat a" data-a="left" style="left:672px;top:520px;--t:1s;--du:1.3s"><span style="translate:-62px 46px">Ыстық қайрат</span></div>
-  <div class="pp circ c-zhurek a" data-a="right" style="left:888px;top:520px;--t:1.2s;--du:1.3s"><span style="translate:62px 46px">Жылы жүрек</span></div>
+  <h2 class="pp h2 center a" data-a="words" style="top:136px;--t:.3s">Толық <em>адам</em></h2>
+  <p class="pp sub6 center a" data-a="words" style="top:252px;--t:.5s">«Бес нәрседен қашық бол, бес нәрсеге асық бол, адам болам десеңіз»</p>
+  <div class="pp circ c-aqyl a" data-a="converge" data-pa="zoom" style="left:780px;top:336px;--fx:0px;--fy:-210px;--t:.8s;--du:1.6s"><span style="translate:0 -70px">Нұрлы ақыл</span></div>
+  <div class="pp circ c-qairat a" data-a="converge" data-pa="left" style="left:672px;top:520px;--fx:-250px;--fy:150px;--t:1s;--du:1.6s"><span style="translate:-62px 46px">Ыстық қайрат</span></div>
+  <div class="pp circ c-zhurek a" data-a="converge" data-pa="right" style="left:888px;top:520px;--fx:250px;--fy:150px;--t:1.2s;--du:1.6s"><span style="translate:62px 46px">Жылы жүрек</span></div>
   <div class="pp core a" data-a="zoom" style="left:850px;top:600px;--t:1.7s">ТОЛЫҚ АДАМ</div>
-  <div class="pp list6 a" data-a="left" style="left:150px;top:430px;--t:1.9s"><h3><small>АСЫҚ БОЛ</small>Бес асыл іс</h3><ul><li>Талап</li><li>Еңбек</li><li>Терең ой</li><li>Қанағат</li><li>Рақым</li></ul></div>
-  <div class="pp list6 bad a" data-a="right" style="left:1370px;top:430px;--t:2.1s"><h3><small>ҚАШЫҚ БОЛ</small>Бес дұшпан</h3><ul><li>Өсек</li><li>Өтірік</li><li>Мақтаншақ</li><li>Еріншек</li><li>Бекер мал шашпақ</li></ul></div>
+  <div class="pp list6 a" data-a="stagger" data-pa="left" style="left:150px;top:430px;--t:1.9s"><h3><small>АСЫҚ БОЛ</small>Бес асыл іс</h3><ul><li>Талап</li><li>Еңбек</li><li>Терең ой</li><li>Қанағат</li><li>Рақым</li></ul></div>
+  <div class="pp list6 bad a" data-a="stagger" data-pa="right" style="left:1370px;top:430px;--t:2.1s"><h3><small>ҚАШЫҚ БОЛ</small>Бес дұшпан</h3><ul><li>Өсек</li><li>Өтірік</li><li>Мақтаншақ</li><li>Еріншек</li><li>Бекер мал шашпақ</li></ul></div>
   <p class="pp note6 a" data-a="fade" style="top:934px;--t:2.4s"><b>17-қара сөз:</b> Қайрат, Ақыл, Жүрек таласқанда Ғылым үшеуінің бірлігін, ал басшылықтың жүректе болуын қалайды.</p>
   <aside class="notes">Абай ілімінің өзегі — «толық адам». Ол үшін адамда ыстық қайрат, нұрлы ақыл және жылы жүрек үйлесім табуы керек. 17-қара сөзде Қайрат, Ақыл және Жүрек таласқа түседі, ал Ғылым үшеуінің бірлігін, басшылықтың жүректе болуын қалайды. «Ғылым таппай мақтанба» өлеңінде ақын бес асыл іс пен бес дұшпанды атайды: талап, еңбек, терең ой, қанағат, рақым — асыл істер; өсек, өтірік, мақтаншақ, еріншек, бекер мал шашпақ — адамның дұшпандары.</aside>
 </section>
 
 <!-- ================= 7 ================= -->
-<section class="slide s7" id="s7" data-title="Абай әндері" data-tr="push" data-ppt-tr="morph" aria-roledescription="слайд" aria-label="7 / 10">
+<section class="slide s7" id="s7" data-title="Абай әндері" data-tr="morph" data-ppt-tr="morph" aria-roledescription="слайд" aria-label="7 / 10">
   <div class="bg"><div class="tex" style="opacity:.05"></div><div class="ripples"><i style="--k:0;--sc:.3;--op:.7"></i><i style="--k:1;--sc:.52;--op:.5"></i><i style="--k:2;--sc:.74;--op:.32"></i><i style="--k:3;--sc:.96;--op:.15"></i></div><div class="vignette"></div><div class="frame"><i></i><i></i><i></i><i></i></div></div>
   <div class="pp med" data-a="fade" data-pp-name="!!medallion" data-pp-shared="medallion" data-pp-loop="spin" style="--w:150px;left:1716px;top:52px"><div class="halo"></div><div class="ring"></div><div class="disc spin"></div></div>
-  <img class="pp dombra a" data-a="left" src="{{IMG:dombra.png}}" alt="Қазақ домбырасы" style="left:262px;top:-58px;--t:.2s;--du:1.6s">
+  <img class="pp dombra a" data-a="swing" data-pa="left" src="{{IMG:dombra.png}}" alt="Қазақ домбырасы" style="left:262px;top:-58px;--t:.2s;--du:1.6s">
   <p class="pp eyebrow a" data-a="up" style="left:880px;top:118px;--t:.3s">Сазгер</p>
-  <h2 class="pp h2 a" data-a="up" style="left:876px;top:150px;--t:.45s">Абай <em>әндері</em></h2>
+  <h2 class="pp h2 a" data-a="words" style="left:876px;top:150px;--t:.45s">Абай <em>әндері</em></h2>
   <p class="pp lead a" data-a="up" style="left:880px;top:268px;width:900px;--t:.65s">Абай 20-дан астам ән шығарған. Оның әндері ел арасына кең тарап, бүгінге дейін шырқалып келеді.</p>
-  <ol class="pp songs a" data-a="wipe" style="left:880px;top:392px;--t:.9s;--du:1.5s">
+  <ol class="pp songs a" data-a="stagger" data-pa="wipe" style="left:880px;top:392px;--sx:80px;--sy:0px;--t:.9s;--du:1.5s">
     <li><span class="no">01</span><span class="nm">Көзімнің қарасы</span><span class="eq"><i style="--h:18px;--k:0"></i><i style="--h:26px;--k:1"></i><i style="--h:12px;--k:2"></i><i style="--h:22px;--k:3"></i></span></li>
     <li><span class="no">02</span><span class="nm">Желсіз түнде жарық ай</span><span class="eq"><i style="--h:22px;--k:2"></i><i style="--h:14px;--k:0"></i><i style="--h:26px;--k:3"></i><i style="--h:10px;--k:1"></i></span></li>
     <li><span class="no">03</span><span class="nm">Айттым сәлем, Қаламқас</span><span class="eq"><i style="--h:12px;--k:1"></i><i style="--h:24px;--k:3"></i><i style="--h:18px;--k:0"></i><i style="--h:26px;--k:2"></i></span></li>
@@ -458,24 +537,24 @@ html.iso-el, html.iso-el body { background: transparent !important; }
 </section>
 
 <!-- ================= 8 ================= -->
-<section class="slide s8" id="s8" data-title="Шығыс пен Батыстың тоғысында" data-tr="iris" data-ppt-tr="morph" aria-roledescription="слайд" aria-label="8 / 10">
+<section class="slide s8" id="s8" data-title="Шығыс пен Батыстың тоғысында" data-tr="morph" data-ppt-tr="morph" aria-roledescription="слайд" aria-label="8 / 10">
   <div class="bg"><div class="tex" style="opacity:.04"></div><div class="vignette"></div><div class="frame"><i></i><i></i><i></i><i></i></div></div>
   <p class="pp eyebrow center a" data-a="up" style="top:104px;--t:.15s">Мәдениеттер көпірі</p>
-  <h2 class="pp h2 center a" data-a="up" style="top:136px;font-size:84px;--t:.3s">Шығыс пен <em>Батыстың</em> тоғысында</h2>
-  <svg class="pp lines8 a" data-a="wipe" data-pa="wipe" style="--t:1.2s;--du:1.4s" viewBox="0 0 1920 1080" aria-hidden="true">
+  <h2 class="pp h2 center a" data-a="words" style="top:136px;font-size:84px;--t:.3s">Шығыс пен <em>Батыстың</em> тоғысында</h2>
+  <svg class="pp lines8 a" data-a="draw" data-pa="wipe" style="--t:1.2s;--du:1.4s" viewBox="0 0 1920 1080" aria-hidden="true">
     <g fill="none" stroke-width="1.6" stroke-linecap="round">
-      <path d="M 660 366 C 740 366, 740 520, 800 560" stroke="#e9a66f" stroke-opacity=".75"/>
-      <path d="M 660 432 C 730 432, 740 540, 796 570" stroke="#e9a66f" stroke-opacity=".75"/>
-      <path d="M 660 498 C 720 498, 740 560, 794 580" stroke="#e9a66f" stroke-opacity=".75"/>
-      <path d="M 660 564 C 720 564, 740 590, 794 592" stroke="#e9a66f" stroke-opacity=".75"/>
-      <path d="M 660 630 C 720 630, 740 610, 796 604" stroke="#e9a66f" stroke-opacity=".75"/>
-      <path d="M 660 696 C 740 696, 740 640, 800 616" stroke="#e9a66f" stroke-opacity=".75"/>
-      <path d="M 1260 366 C 1180 366, 1180 520, 1120 560" stroke="#9fb8ef" stroke-opacity=".8"/>
-      <path d="M 1260 432 C 1190 432, 1180 540, 1124 570" stroke="#9fb8ef" stroke-opacity=".8"/>
-      <path d="M 1260 498 C 1200 498, 1180 560, 1126 580" stroke="#9fb8ef" stroke-opacity=".8"/>
-      <path d="M 1260 564 C 1200 564, 1180 590, 1126 592" stroke="#9fb8ef" stroke-opacity=".8"/>
-      <path d="M 1260 630 C 1200 630, 1180 610, 1124 604" stroke="#9fb8ef" stroke-opacity=".8"/>
-      <path d="M 1260 696 C 1180 696, 1180 640, 1120 616" stroke="#9fb8ef" stroke-opacity=".8"/>
+      <path pathLength="1" d="M 660 366 C 740 366, 740 520, 800 560" stroke="#e9a66f" stroke-opacity=".75"/>
+      <path pathLength="1" d="M 660 432 C 730 432, 740 540, 796 570" stroke="#e9a66f" stroke-opacity=".75"/>
+      <path pathLength="1" d="M 660 498 C 720 498, 740 560, 794 580" stroke="#e9a66f" stroke-opacity=".75"/>
+      <path pathLength="1" d="M 660 564 C 720 564, 740 590, 794 592" stroke="#e9a66f" stroke-opacity=".75"/>
+      <path pathLength="1" d="M 660 630 C 720 630, 740 610, 796 604" stroke="#e9a66f" stroke-opacity=".75"/>
+      <path pathLength="1" d="M 660 696 C 740 696, 740 640, 800 616" stroke="#e9a66f" stroke-opacity=".75"/>
+      <path pathLength="1" d="M 1260 366 C 1180 366, 1180 520, 1120 560" stroke="#9fb8ef" stroke-opacity=".8"/>
+      <path pathLength="1" d="M 1260 432 C 1190 432, 1180 540, 1124 570" stroke="#9fb8ef" stroke-opacity=".8"/>
+      <path pathLength="1" d="M 1260 498 C 1200 498, 1180 560, 1126 580" stroke="#9fb8ef" stroke-opacity=".8"/>
+      <path pathLength="1" d="M 1260 564 C 1200 564, 1180 590, 1126 592" stroke="#9fb8ef" stroke-opacity=".8"/>
+      <path pathLength="1" d="M 1260 630 C 1200 630, 1180 610, 1124 604" stroke="#9fb8ef" stroke-opacity=".8"/>
+      <path pathLength="1" d="M 1260 696 C 1180 696, 1180 640, 1120 616" stroke="#9fb8ef" stroke-opacity=".8"/>
     </g>
     <g fill="#f6dfa4"><circle cx="660" cy="366" r="4"/><circle cx="660" cy="432" r="4"/><circle cx="660" cy="498" r="4"/><circle cx="660" cy="564" r="4"/><circle cx="660" cy="630" r="4"/><circle cx="660" cy="696" r="4"/><circle cx="1260" cy="366" r="4"/><circle cx="1260" cy="432" r="4"/><circle cx="1260" cy="498" r="4"/><circle cx="1260" cy="564" r="4"/><circle cx="1260" cy="630" r="4"/><circle cx="1260" cy="696" r="4"/></g>
   </svg>
@@ -488,23 +567,23 @@ html.iso-el, html.iso-el body { background: transparent !important; }
 </section>
 
 <!-- ================= 9 ================= -->
-<section class="slide s9" id="s9" data-title="Мәңгілік мұра" data-tr="zoom" data-ppt-tr="morph" aria-roledescription="слайд" aria-label="9 / 10">
+<section class="slide s9" id="s9" data-title="Мәңгілік мұра" data-tr="morph" data-ppt-tr="morph" aria-roledescription="слайд" aria-label="9 / 10">
   <div class="bg"><div class="tex" style="opacity:.04"></div><div class="vignette"></div><div class="frame"><i></i><i></i><i></i><i></i></div></div>
   <div class="pp med" data-a="fade" data-pp-name="!!medallion" data-pp-shared="medallion" data-pp-loop="spin" style="--w:150px;left:1716px;top:52px"><div class="halo"></div><div class="ring"></div><div class="disc spin"></div></div>
   <p class="pp eyebrow a" data-a="up" style="left:140px;top:118px;--t:.15s">Мәңгілік мұра</p>
-  <h2 class="pp quote9 gold a" data-a="up" style="left:136px;top:150px;width:600px;--t:.3s">«Өлсе өлер табиғат, адам өлмес»</h2>
-  <div class="pp legacy a" data-a="up" style="left:140px;top:388px;--t:.6s">
+  <h2 class="pp quote9 gold a" data-a="words" style="left:136px;top:150px;width:600px;--t:.3s">«Өлсе өлер табиғат, адам өлмес»</h2>
+  <div class="pp legacy a" data-a="stagger" data-pa="up" style="left:140px;top:388px;--t:.6s">
     <div><b>«Абай жолы»</b><span>Мұхтар Әуезовтің төрт томдық роман-эпопеясы ақын бейнесін әлемге танытты.</span></div>
     <div><b>1995 · ЮНЕСКО</b><span>Абайдың 150 жылдығы ЮНЕСКО шешімімен бүкіл әлемде аталып өтті.</span></div>
     <div><b>Жидебай</b><span>Абай мен Шәкәрім кесенесі — ұлт руханиятының қасиетті орны.</span></div>
     <div><b>Ескерткіштер</b><span>Алматы, Семей, Мәскеу, Париж, Будапешт, Каир — Абай есімі әлем елдерінде.</span></div>
   </div>
-  <figure class="pp tile a" data-a="up" data-pp-split="1" style="left:760px;top:150px;width:270px;height:370px;--t:.5s"><img class="photo" src="{{IMG:moscow_monument.jpg}}" alt="Мәскеудегі Абай ескерткіші"><figcaption>Мәскеу</figcaption></figure>
-  <figure class="pp tile a" data-a="up" data-pp-split="1" style="left:1048px;top:150px;width:472px;height:370px;--t:.65s"><img class="photo" src="{{IMG:almaty_monument.jpg}}" alt="Алматыдағы Абай ескерткіші" style="object-position:40% 50%"><figcaption>Алматы</figcaption></figure>
-  <figure class="pp tile a" data-a="up" data-pp-split="1" style="left:1538px;top:150px;width:242px;height:370px;--t:.8s"><img class="photo" src="{{IMG:paris_bust.jpg}}" alt="Париждегі Абай ескерткіші"><figcaption>Париж</figcaption></figure>
-  <figure class="pp tile a" data-a="up" data-pp-split="1" style="left:760px;top:538px;width:700px;height:422px;--t:.95s"><img class="photo" src="{{IMG:zhidebay_road.jpg}}" alt="Жидебайдағы Абай мен Шәкәрім кесенесі"><figcaption>Жидебай кесенесі</figcaption></figure>
-  <figure class="pp tile a" data-a="up" data-pp-split="1" style="left:1478px;top:538px;width:302px;height:422px;--t:1.1s"><img class="photo" src="{{IMG:abai_joly.jpg}}" alt="Мұхтар Әуезовтің «Абай жолы» романының томдары" style="object-position:50% 30%"><figcaption>«Абай жолы»</figcaption></figure>
-  <figure class="pp note-card a" data-a="zoom" style="left:1118px;top:812px;width:320px;--t:1.5s"><img src="{{IMG:tenge_1993.jpg}}" alt="1993 жылғы 20 теңгелік банкнот, Абай бейнесімен"><figcaption>20 теңге, 1993</figcaption></figure>
+  <figure class="pp tile a" data-a="flip" data-pa="up" data-pp-split="1" style="left:760px;top:150px;width:270px;height:370px;--t:.5s"><img class="photo" src="{{IMG:moscow_monument.jpg}}" alt="Мәскеудегі Абай ескерткіші"><figcaption>Мәскеу</figcaption></figure>
+  <figure class="pp tile a" data-a="flip" data-pa="up" data-pp-split="1" style="left:1048px;top:150px;width:472px;height:370px;--t:.65s"><img class="photo" src="{{IMG:almaty_monument.jpg}}" alt="Алматыдағы Абай ескерткіші" style="object-position:40% 50%"><figcaption>Алматы</figcaption></figure>
+  <figure class="pp tile a" data-a="flip" data-pa="up" data-pp-split="1" style="left:1538px;top:150px;width:242px;height:370px;--t:.8s"><img class="photo" src="{{IMG:paris_bust.jpg}}" alt="Париждегі Абай ескерткіші"><figcaption>Париж</figcaption></figure>
+  <figure class="pp tile a" data-a="flip" data-pa="up" data-pp-split="1" style="left:760px;top:538px;width:700px;height:422px;--t:.95s"><img class="photo" src="{{IMG:zhidebay_road.jpg}}" alt="Жидебайдағы Абай мен Шәкәрім кесенесі"><figcaption>Жидебай кесенесі</figcaption></figure>
+  <figure class="pp tile a" data-a="flip" data-pa="up" data-pp-split="1" style="left:1478px;top:538px;width:302px;height:422px;--t:1.1s"><img class="photo" src="{{IMG:abai_joly.jpg}}" alt="Мұхтар Әуезовтің «Абай жолы» романының томдары" style="object-position:50% 30%"><figcaption>«Абай жолы»</figcaption></figure>
+  <figure class="pp note-card a" data-a="drop" data-pa="zoom" style="left:1118px;top:812px;width:320px;--t:1.5s"><img src="{{IMG:tenge_1993.jpg}}" alt="1993 жылғы 20 теңгелік банкнот, Абай бейнесімен"><figcaption>20 теңге, 1993</figcaption></figure>
   <aside class="notes">Абай мұрасы мәңгілік. «Өлсе өлер табиғат, адам өлмес» — ақынның өзі айтқандай, рухы мәңгі жасайды. Мұхтар Әуезовтің «Абай жолы» роман-эпопеясы ақын бейнесін әлемге танытты. 1995 жылы ЮНЕСКО шешімімен Абайдың 150 жылдығы бүкіл әлемде аталып өтті. Жидебайда Абай мен Шәкәрім кесенесі тұр. Алматы, Семей, Мәскеу, Париж, Будапешт, Каир сияқты қалаларда ақынға ескерткіштер орнатылған. 1993 жылғы 20 теңгелік банкнотта да Абай бейнесі бар.</aside>
 </section>
 
@@ -514,7 +593,7 @@ html.iso-el, html.iso-el body { background: transparent !important; }
   <div class="pp med a" data-a="zoom" data-pp-name="!!medallion" data-pp-shared="medallion" data-pp-loop="spin" style="--w:760px;left:100px;top:160px;--t:.1s;--du:1.6s"><div class="halo"></div><div class="ring"></div><div class="disc spin"></div></div>
   <figure class="pp arch a" role="img" aria-label="Абай Құнанбайұлының портреті" data-a="rise" data-pp-name="!!portrait" data-pp-shared="portrait-arch" style="left:268px;top:250px;width:424px;height:595px;--t:.35s;--du:1.5s"><div class="in"></div></figure>
   <p class="pp eyebrow a" data-a="up" style="left:944px;top:270px;--t:.6s">Абай өсиеті</p>
-  <blockquote class="pp quote10 a" data-a="wipe" style="left:940px;top:310px;width:880px;--t:.85s;--du:1.8s">Сен де бір кірпіш дүниеге,<br><span class="em">Кетігін тап та, бар қалан!</span></blockquote>
+  <blockquote class="pp quote10 a" data-a="words" data-pa="wipe" style="left:940px;top:310px;width:880px;--t:.85s;--du:1.8s">Сен де бір кірпіш дүниеге,<br><span class="em">Кетігін тап та, бар қалан!</span></blockquote>
   <p class="pp cite10 a" data-a="up" style="left:944px;top:534px;--t:1.6s">Абай, «Әсемпаз болма әрнеге»</p>
   <div class="pp orn a" data-a="zoom" style="left:944px;top:640px;--t:1.9s"><i></i><b></b><i></i></div>
   <p class="pp thanks letters a" data-a="zoomout" data-pa="zoomout" style="left:940px;top:698px;--t:2.1s;--du:1.3s" aria-label="Назарларыңызға рахмет!">Назарларыңызға рахмет!</p>
@@ -531,6 +610,7 @@ html.iso-el, html.iso-el body { background: transparent !important; }
 
 <div class="progress" aria-hidden="true"><i></i></div>
 <div class="hud" id="hud">
+  <button type="button" id="bGrid" title="Барлық слайдтар (O)"><svg viewBox="0 0 24 24"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z"/></svg><span>Слайдтар</span></button>
   <button type="button" id="bCredits" title="Суреттердің дереккөздері">Дереккөздер</button>
   <button type="button" id="bPlay" aria-pressed="false" title="Авто-шоу (P)"><svg viewBox="0 0 24 24"><path d="M7 5l12 7-12 7z"/></svg><span>Авто-шоу</span></button>
   <button type="button" id="bPrev" aria-label="Алдыңғы слайд"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
@@ -538,7 +618,13 @@ html.iso-el, html.iso-el body { background: transparent !important; }
   <button type="button" id="bNext" aria-label="Келесі слайд"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
   <button type="button" id="bFull" aria-label="Толық экран (F)"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
 </div>
-<div class="hint" id="hint">→ / бос орын — келесі слайд · ← — алдыңғы · F — толық экран</div>
+<div class="hint" id="hint">→ / бос орын — келесі · ← — алдыңғы · O — барлық слайдтар · F — толық экран</div>
+<div class="overview" id="overview" hidden>
+  <div class="ov-box" role="dialog" aria-modal="true" aria-labelledby="ovTitle">
+    <div class="ov-head"><h2 id="ovTitle">Барлық слайдтар</h2><button type="button" id="bOvClose">Жабу</button></div>
+    <div class="ov-grid" id="ovGrid"></div>
+  </div>
+</div>
 <div class="credits" id="credits" hidden>
   <div class="box" role="dialog" aria-modal="true" aria-labelledby="crTitle">
     <h2 id="crTitle">Дереккөздер</h2>
@@ -594,6 +680,57 @@ html.iso-el, html.iso-el body { background: transparent !important; }
     });
   }
 
+  /* ---------- titles into words, the poem into lines, lists into steps ---------- */
+  if (!EXPORT) {
+    stage.querySelectorAll('[data-a="words"]').forEach(el => {
+      let i = 0;
+      const walk = (node, gold) => {
+        Array.from(node.childNodes).forEach(ch => {
+          if (ch.nodeType === 3) {
+            const frag = document.createDocumentFragment();
+            ch.textContent.split(/(\s+)/).forEach(part => {
+              if (!part) return;
+              if (/^\s+$/.test(part)) { frag.appendChild(document.createTextNode(part)); return; }
+              const w = document.createElement("span");
+              w.className = gold ? "w gw" : "w"; w.textContent = part; w.style.setProperty("--i", i++);
+              frag.appendChild(w);
+            });
+            ch.replaceWith(frag);
+          } else if (ch.nodeType === 1 && ch.tagName !== "BR") {
+            walk(ch, gold || ch.matches("em, .em, .gold"));
+          }
+        });
+      };
+      walk(el, el.matches(".gold"));
+      el.classList.add("words");
+    });
+    stage.querySelectorAll('[data-a="lines"]').forEach(el => {
+      const lines = [[]];
+      Array.from(el.childNodes).forEach(ch => {
+        if (ch.nodeType === 1 && ch.tagName === "BR") lines.push([]);
+        else if (ch.nodeType === 1 && ch.tagName === "CITE") lines.push([ch], []);
+        else lines[lines.length - 1].push(ch);
+      });
+      el.textContent = "";
+      let i = 0;
+      lines.filter(l => l.some(n => n.textContent.trim())).forEach(l => {
+        if (l.length === 1 && l[0].tagName === "CITE") { l[0].classList.add("ln"); l[0].style.setProperty("--i", i++); el.appendChild(l[0]); return; }
+        const line = document.createElement("span");
+        line.className = "ln"; line.style.setProperty("--i", i++);
+        l.forEach(n => line.appendChild(n)); el.appendChild(line);
+      });
+      el.classList.add("lines");
+    });
+    stage.querySelectorAll('[data-a="stagger"]').forEach(el => {
+      el.querySelectorAll(":scope > h3, li, :scope > div").forEach((c, i) => { c.classList.add("stg"); c.style.setProperty("--i", i); });
+      el.classList.add("stagger");
+    });
+    stage.querySelectorAll(".lines8").forEach(svg => {
+      svg.querySelectorAll("path").forEach((el, i) => el.style.setProperty("--i", i % 6));
+      svg.querySelectorAll("circle").forEach((el, i) => el.style.setProperty("--i", i % 6 + 12));
+    });
+  }
+
   /* ---------- count-up numbers ---------- */
   function countUp(slide) {
     slide.querySelectorAll("[data-count]").forEach(el => {
@@ -645,7 +782,8 @@ html.iso-el, html.iso-el body { background: transparent !important; }
 
   /* ---------- slide state ---------- */
   function setPlay(s, on) {
-    s.classList.remove("play");
+    s.classList.remove("play", "hold");
+    if (!on) s.querySelectorAll(".morphing").forEach(el => el.classList.remove("morphing"));
     if (on) { void s.offsetWidth; s.classList.add("play"); countUp(s); }
   }
   const hud = document.getElementById("hud"), count = document.getElementById("count"), bar = document.querySelector(".progress i");
@@ -685,6 +823,35 @@ html.iso-el, html.iso-el body { background: transparent !important; }
       cl.getAnimations().forEach(a => a.cancel()); cr.getAnimations().forEach(a => a.cancel());
       return;
     }
+    if (type === "morph") {
+      // PowerPoint-style Morph: objects with the same name glide to their new place,
+      // everything else on the old slide dissolves, then the new slide's animations play
+      const sc = stage.getBoundingClientRect().width / 1920;
+      to.classList.add("hold"); from.classList.add("morph-out");
+      const pairs = [];
+      to.querySelectorAll(":scope > [data-pp-name]").forEach(dst => {
+        const src = from.querySelector(`:scope > [data-pp-name="${dst.dataset.ppName}"]`);
+        if (src) pairs.push([src, dst]);
+      });
+      const moving = pairs.map(([src, dst]) => {
+        const a = src.getBoundingClientRect(), b = dst.getBoundingClientRect();
+        dst.classList.add("morphing"); dst.style.visibility = "hidden";
+        src.style.transformOrigin = "0 0";
+        return src.animate([{ transform: "none" }, { transform: `translate(${(b.left - a.left) / sc}px, ${(b.top - a.top) / sc}px) scale(${b.width / a.width}, ${b.height / a.height})` }],
+          { duration: 1350, easing: "cubic-bezier(.65,0,.25,1)", fill: "both" });
+      });
+      const srcs = pairs.map(pr => pr[0]);
+      const fading = Array.from(from.children).filter(c => !srcs.includes(c) && !c.classList.contains("notes"))
+        .map(c => c.animate([{ opacity: 1, filter: "blur(0)" }, { opacity: 0, filter: "blur(4px)" }], { duration: 950, easing: "ease-in-out", fill: "both" }));
+      const started = wait(pairs.length ? 1050 : 500).then(() => setPlay(to, true));
+      await Promise.all([...moving, ...fading].map(x => x.finished));
+      pairs.forEach(([, dst]) => { dst.style.visibility = ""; });
+      await started;
+      from.classList.remove("is-leaving", "morph-out"); setPlay(from, false);
+      [...moving, ...fading].forEach(x => x.cancel());
+      srcs.forEach(src => { src.style.transformOrigin = ""; });
+      return;
+    }
     setPlay(to, true);
     let pf, pt;
     if (type === "push") {
@@ -713,7 +880,8 @@ html.iso-el, html.iso-el body { background: transparent !important; }
     if (busy || n === cur || n < 0 || n >= N) return;
     busy = true;
     const from = slides[cur], to = slides[n];
-    const type = dir > 0 ? (n === cur + 1 ? (from.dataset.tr || "fade") : "fade") : (n === cur - 1 ? "back" : "fade");
+    const type = dir > 0 ? (n === cur + 1 ? (from.dataset.tr || "fade") : "fade")
+                         : (n === cur - 1 ? (to.dataset.tr === "morph" ? "morph" : "back") : "fade");
     cur = n; updateHud();
     try { await transition(type, from, to); } finally { busy = false; }
   }
@@ -743,8 +911,54 @@ html.iso-el, html.iso-el body { background: transparent !important; }
   document.getElementById("bCrClose").addEventListener("click", closeCredits);
   credits.addEventListener("click", e => { if (e.target === credits) closeCredits(); });
 
+  /* ---------- overview of all slides ---------- */
+  const overview = document.getElementById("overview"), ovGrid = document.getElementById("ovGrid");
+  function scaleThumbs() { ovGrid.querySelectorAll(".ov-frame").forEach(f => { f.firstChild.style.transform = `scale(${f.clientWidth / 1920})`; }); }
+  function openOverview() {
+    stopAuto();
+    ovGrid.textContent = "";
+    slides.forEach((s, i) => {
+      const b = document.createElement("button");
+      b.type = "button"; b.className = "ov-item" + (i === cur ? " cur" : "");
+      b.setAttribute("aria-label", `${i + 1}-слайд: ${s.dataset.title}`);
+      const frame = document.createElement("div"); frame.className = "ov-frame";
+      const c = s.cloneNode(true);
+      c.removeAttribute("id"); c.removeAttribute("aria-roledescription"); c.removeAttribute("aria-label"); c.setAttribute("aria-hidden", "true");
+      c.classList.remove("is-active", "is-leaving", "play", "hold", "morph-out"); c.classList.add("ov-slide");
+      c.querySelectorAll("[id]").forEach(n => n.removeAttribute("id"));
+      c.querySelectorAll(".morphing").forEach(n => n.classList.remove("morphing"));
+      c.querySelectorAll("[style]").forEach(n => n.style.removeProperty("visibility"));
+      frame.appendChild(c);
+      const cap = document.createElement("span"); cap.className = "ov-cap";
+      const num = document.createElement("b"); num.textContent = String(i + 1).padStart(2, "0");
+      const ttl = document.createElement("span"); ttl.textContent = s.dataset.title;
+      cap.append(num, ttl); b.append(frame, cap);
+      b.addEventListener("click", e => { e.stopPropagation(); closeOverview(); if (i !== cur) go(i, i > cur ? 1 : -1); });
+      ovGrid.appendChild(b);
+    });
+    overview.hidden = false;
+    requestAnimationFrame(scaleThumbs);
+    (ovGrid.querySelector(".cur") || ovGrid.firstChild).focus();
+  }
+  function closeOverview() { overview.hidden = true; ovGrid.textContent = ""; }
+  addEventListener("resize", () => { if (!overview.hidden) scaleThumbs(); });
+  document.getElementById("bGrid").addEventListener("click", e => { e.stopPropagation(); openOverview(); });
+  document.getElementById("bOvClose").addEventListener("click", e => { e.stopPropagation(); closeOverview(); });
+  overview.addEventListener("click", e => { e.stopPropagation(); if (e.target === overview) closeOverview(); });
+
+  /* ---------- gentle parallax that follows the mouse ---------- */
+  if (!EXPORT && !reduce) {
+    let raf = 0, mx = 0, my = 0;
+    addEventListener("mousemove", e => {
+      mx = e.clientX / innerWidth * 2 - 1; my = e.clientY / innerHeight * 2 - 1;
+      if (!raf) raf = requestAnimationFrame(() => { raf = 0; stage.style.setProperty("--mx", mx.toFixed(3)); stage.style.setProperty("--my", my.toFixed(3)); });
+    });
+  }
+
   addEventListener("keydown", e => {
     if (!credits.hidden) { if (e.key === "Escape") closeCredits(); return; }
+    if (!overview.hidden) { if (["Escape", "o", "O", "щ", "Щ"].includes(e.key)) closeOverview(); return; }
+    if (["o", "O", "щ", "Щ"].includes(e.key)) { openOverview(); return; }
     if (e.target.closest && e.target.closest("button") && (e.key === " " || e.key === "Enter")) return;
     const k = e.key;
     if (["ArrowRight", "ArrowDown", "PageDown", " ", "Enter"].includes(k)) { e.preventDefault(); stopAuto(); next(); }
@@ -773,6 +987,12 @@ html.iso-el, html.iso-el body { background: transparent !important; }
   setTimeout(() => hint.classList.add("gone"), 5200);
 
   /* ---------- start ---------- */
+  addEventListener("hashchange", () => {
+    const m = /^#s(\d+)$/.exec(location.hash);
+    if (!m || EXPORT) return;
+    const n = Math.min(N, Math.max(1, +m[1])) - 1;
+    if (n !== cur) { stopAuto(); go(n, n > cur ? 1 : -1); }
+  });
   if (!EXPORT) {
     const m = /^#s(\d+)$/.exec(location.hash);
     if (m) { const n = Math.min(N, Math.max(1, +m[1])) - 1; if (n) { slides[0].classList.remove("is-active"); slides[n].classList.add("is-active"); cur = n; } }
