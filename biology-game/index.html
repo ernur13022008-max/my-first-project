@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Тіршіліктің жеті құпиясы</title>
+<meta name="claude:search" content="3D биология оқу ойыны: батыр айдаһармен жеті әлемге ұшып, ақсақалдың биология сұрақтарына жауап береді. Ауыл, киіз үй ішіндегі 3D карта, айдаһармен ұшу, әр әлемде үш нұсқалы тест және ою-өрнек жинау. Қазақ даласы тақырыбындағы викторина-ойын.">
+<style>
+:root{--navy:#17306e;--navy2:#2347a3;--gold:#f6c64f;--ink:#14213d;--ok:#2fb36d;--bad:#e5484d}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%;overflow:hidden;background:#0d1a3a;font:16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:#fff;-webkit-tap-highlight-color:transparent}
+#c{position:fixed;inset:0;width:100%;height:100%;display:block}
+.hide{display:none!important}
+button{font:inherit;cursor:pointer;border:0}
+button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.serif{font-family:Georgia,"Times New Roman",serif}
+
+/* start screen */
+#start{position:fixed;inset:0;display:grid;place-items:center;text-align:center;background:radial-gradient(ellipse at center,rgba(10,20,60,0) 30%,rgba(10,20,60,.55) 100%);padding:20px}
+#start .tag{display:inline-block;padding:6px 14px;border-radius:99px;background:rgba(255,255,255,.88);color:var(--navy);font-weight:700;font-size:14px;margin-bottom:14px}
+#start h1{margin:0;font:700 clamp(46px,9vw,104px)/1 Georgia,serif;background:linear-gradient(180deg,#fff8d8 10%,#f6c64f 55%,#c98a1c 95%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 4px 0 #6b3d0a) drop-shadow(0 10px 18px rgba(0,0,0,.45));animation:pop 1s cubic-bezier(.2,1.4,.4,1) both}
+#start p{font-size:clamp(17px,2.4vw,22px);margin:16px 0 26px;text-shadow:0 2px 8px rgba(0,0,0,.6);font-weight:600}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:12px 26px;border-radius:14px;font-weight:800;font-size:18px;color:#3a2200;background:linear-gradient(180deg,#ffe48a,#f2b632);box-shadow:0 5px 0 #a8700f,0 10px 24px rgba(0,0,0,.35);transition:transform .12s}
+.btn:hover{transform:translateY(-2px)}.btn:active{transform:translateY(3px);box-shadow:0 2px 0 #a8700f}
+.btn.ghost{background:rgba(255,255,255,.9);color:var(--navy);box-shadow:0 5px 0 #8b97b8,0 10px 24px rgba(0,0,0,.3)}
+#start .row{display:flex;gap:14px;flex-wrap:wrap;justify-content:center}
+@keyframes pop{0%{transform:scale(.3);opacity:0}100%{transform:scale(1);opacity:1}}
+
+/* banner */
+#banner{position:fixed;left:0;right:0;top:12%;text-align:center;font:700 clamp(30px,6vw,64px)/1.1 Georgia,serif;color:#fff;text-shadow:0 3px 0 rgba(60,40,120,.5),0 8px 30px rgba(0,0,0,.4);opacity:0;transition:opacity 1.2s,transform 1.2s;transform:translateY(16px);pointer-events:none;padding:0 16px}
+#banner.on{opacity:1;transform:none}
+#banner small{display:block;font:600 clamp(15px,2vw,20px)/1.4 system-ui,sans-serif;margin-top:10px;opacity:.95}
+
+/* top bar */
+#top{position:fixed;left:0;right:0;top:0;display:flex;align-items:center;gap:10px;padding:12px 14px;pointer-events:none}
+#top>*{pointer-events:auto}
+.pill{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:8px 16px;border-radius:99px;background:linear-gradient(180deg,#2b55c0,#1b3a8c);color:#fff;font-weight:700;box-shadow:0 4px 14px rgba(0,0,0,.3);border:1px solid rgba(255,255,255,.25)}
+.round{width:44px;height:44px;border-radius:50%;padding:0;justify-content:center}
+#title{flex:1;text-align:center;pointer-events:none}
+#title b{display:block;font:700 clamp(20px,3vw,30px)/1.1 Georgia,serif;text-shadow:0 2px 10px rgba(0,0,0,.5)}
+#title span{font-size:14px;font-weight:600;opacity:.95;text-shadow:0 1px 6px rgba(0,0,0,.6)}
+#orn{font-weight:800}
+
+/* sidebar */
+#side{position:fixed;left:14px;top:74px;bottom:14px;width:300px;display:flex;flex-direction:column;border-radius:20px;background:linear-gradient(180deg,rgba(32,66,150,.94),rgba(20,42,104,.94));box-shadow:0 10px 40px rgba(0,0,0,.4);border:1px solid rgba(255,255,255,.2);overflow:hidden;animation:slideIn .6s both}
+@keyframes slideIn{from{transform:translateX(-30px);opacity:0}}
+#side h2{margin:0;padding:16px 18px 10px;display:flex;justify-content:space-between;align-items:baseline;font:700 24px Georgia,serif}
+#side h2 small{font:700 14px system-ui;opacity:.85}
+#list{overflow:auto;padding:4px 10px 12px;display:grid;gap:8px}
+.wi{display:grid;grid-template-columns:40px 1fr auto;gap:10px;align-items:center;width:100%;text-align:left;padding:10px 12px;border-radius:14px;background:rgba(255,255,255,.08);color:#fff;border:1px solid rgba(255,255,255,.12);transition:background .2s,transform .2s}
+.wi:hover{background:rgba(255,255,255,.18);transform:translateX(3px)}
+.wi .ic{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;font-weight:800;background:rgba(255,255,255,.15)}
+.wi b{display:block;font-size:16px}.wi small{opacity:.8;font-size:13px}
+.wi .st{font-size:13px;font-weight:800;color:var(--gold)}
+.wi.lock{opacity:.55}
+.wi.cur{background:rgba(255,255,255,.22);border-color:var(--gold)}
+#hint{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);padding:10px 18px;border-radius:99px;background:rgba(15,30,80,.8);font-weight:600;font-size:15px;white-space:nowrap}
+
+/* map labels */
+.ml{position:fixed;left:0;top:0;transform:translate(-50%,-100%);padding:4px 10px;border-radius:99px;background:rgba(255,255,255,.92);color:var(--navy);font-weight:800;font-size:13px;white-space:nowrap;pointer-events:none;box-shadow:0 3px 10px rgba(0,0,0,.25)}
+.ml.lock{background:rgba(60,60,80,.75);color:#ddd}
+.ml.done{background:var(--gold);color:#3a2200}
+
+/* dialog */
+#dlg{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);width:min(820px,calc(100% - 24px));border-radius:20px;background:linear-gradient(180deg,#2650b5,#183a8e);border:2px solid rgba(255,255,255,.35);box-shadow:0 14px 40px rgba(0,0,0,.45);padding:16px 20px 16px;animation:up .45s cubic-bezier(.2,1.3,.4,1) both}
+@keyframes up{from{transform:translate(-50%,40px);opacity:0}}
+#dlg .who{position:absolute;top:-17px;left:50%;transform:translateX(-50%);padding:5px 18px;border-radius:99px;background:linear-gradient(180deg,#ffe48a,#f2b632);color:#3a2200;font-weight:800;font-size:15px;white-space:nowrap}
+#dlgT{font-size:clamp(17px,2.2vw,20px);font-weight:600;min-height:62px;margin-top:6px}
+#dlg .foot{display:flex;justify-content:flex-end;margin-top:8px}
+#dlg .btn{font-size:16px;min-height:44px;padding:8px 20px}
+
+/* quiz */
+#quiz{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);width:min(940px,calc(100% - 24px));border-radius:20px;background:linear-gradient(180deg,#2650b5,#183a8e);border:2px solid rgba(255,255,255,.35);box-shadow:0 14px 40px rgba(0,0,0,.45);padding:14px 18px 16px;animation:up .45s cubic-bezier(.2,1.3,.4,1) both}
+#quiz.shake{animation:shake .45s}
+@keyframes shake{20%,60%{transform:translateX(calc(-50% - 10px))}40%,80%{transform:translateX(calc(-50% + 10px))}}
+#quiz .hd{display:flex;justify-content:space-between;align-items:center;font-weight:700;font-size:14px;opacity:.95}
+#quiz .hd i{font-style:normal;padding:3px 10px;border-radius:99px;background:rgba(255,255,255,.18)}
+#qT{font-size:clamp(18px,2.4vw,22px);font-weight:800;margin:8px 0 12px}
+#opts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.op{display:flex;align-items:center;gap:10px;min-height:52px;padding:10px 14px;border-radius:14px;background:#fff;color:var(--ink);font-weight:700;font-size:16px;text-align:left;box-shadow:0 4px 0 #b9c3dd;transition:transform .12s,background .2s}
+.op:hover:not(:disabled){transform:translateY(-2px)}
+.op i{flex:none;font-style:normal;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:#e4eafa;color:var(--navy);font-size:14px}
+.op.ok{background:#d9f7e6;box-shadow:0 4px 0 var(--ok);outline:3px solid var(--ok)}
+.op.ok i{background:var(--ok);color:#fff}
+.op.no{background:#ffe1e1;box-shadow:0 4px 0 var(--bad);outline:3px solid var(--bad)}
+.op.no i{background:var(--bad);color:#fff}
+.op:disabled{cursor:default}
+#qE{display:flex;gap:12px;align-items:center;justify-content:space-between;margin-top:12px;font-size:15px;font-weight:600}
+#qE .btn{font-size:16px;min-height:44px;padding:8px 20px;flex:none}
+.prog{display:flex;gap:6px}.prog span{width:22px;height:6px;border-radius:9px;background:rgba(255,255,255,.25)}.prog .g{background:var(--ok)}.prog .r{background:var(--bad)}.prog .c{background:#fff}
+
+/* modal */
+#modal{position:fixed;inset:0;display:grid;place-items:center;background:rgba(8,16,44,.55);padding:16px;animation:fadeIn .3s both}
+@keyframes fadeIn{from{opacity:0}}
+#card{width:min(440px,100%);text-align:center;border-radius:24px;padding:26px 22px 24px;background:linear-gradient(180deg,#2a57c4,#172f78);border:2px solid rgba(255,255,255,.35);box-shadow:0 20px 60px rgba(0,0,0,.5);animation:pop .6s cubic-bezier(.2,1.4,.4,1) both}
+#card h3{margin:0 0 4px;font:700 30px/1.15 Georgia,serif}
+#card p{margin:8px 0 18px;font-weight:600}
+#card canvas{width:180px;height:180px;animation:spinIn 1.2s cubic-bezier(.2,1.2,.4,1) both;filter:drop-shadow(0 0 24px rgba(246,198,79,.8))}
+@keyframes spinIn{from{transform:rotate(-540deg) scale(0)}}
+.stars{font-size:38px;letter-spacing:6px;color:var(--gold);text-shadow:0 2px 0 #8a5a00}
+.stars .off{color:rgba(255,255,255,.25);text-shadow:none}
+.stars span{display:inline-block;animation:pop .5s both}
+#card .row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+
+#toast{position:fixed;left:50%;top:80px;transform:translateX(-50%);padding:10px 20px;border-radius:99px;background:#fff;color:var(--navy);font-weight:800;box-shadow:0 8px 24px rgba(0,0,0,.3);transition:opacity .3s;opacity:0;pointer-events:none;white-space:nowrap}
+#toast.on{opacity:1}
+#fade{position:fixed;inset:0;background:#fff;opacity:1;pointer-events:none;transition:opacity .6s}
+#load{position:fixed;inset:0;display:grid;place-items:center;background:#0d1a3a;font:700 22px Georgia,serif}
+
+@media (max-width:760px){
+ #side{left:8px;right:8px;top:auto;bottom:8px;width:auto;height:44%}
+ #side h2{font-size:20px;padding:12px 14px 6px}
+ #hint{display:none}
+ #opts{grid-template-columns:1fr}
+ .op{min-height:46px;padding:8px 12px}
+ #title span{display:none}
+ #qE{flex-wrap:wrap}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<div id="load">Жүктелуде…</div>
+
+<div id="start" class="hide">
+ <div>
+  <span class="tag">Биология · 3D оқу ойыны</span>
+  <h1>Сәлем, батыр!</h1>
+  <p>Айдаһарыңа мін де, тіршіліктің жеті құпиясын аш</p>
+  <div class="row">
+   <button class="btn" id="bPlay">▶ Ойынды бастау</button>
+   <button class="btn ghost hide" id="bCont">Жалғастыру</button>
+  </div>
+ </div>
+</div>
+
+<div id="banner"></div>
+
+<div id="top" class="hide">
+ <button class="pill" id="bBack">← Жеті әлем</button>
+ <div id="title"><b id="tN"></b><span id="tS"></span></div>
+ <span class="pill" id="orn" title="Жиналған оюлар">✦ 0/7</span>
+ <button class="pill round" id="bSnd" aria-label="Дыбыс">♪</button>
+ <button class="pill round" id="bFs" aria-label="Толық экран">⛶</button>
+</div>
+
+<aside id="side" class="hide">
+ <h2>Жеті әлем <small id="cnt">0/7</small></h2>
+ <div id="list"></div>
+</aside>
+<div id="hint" class="hide">Картадағы белгіні немесе тізімнен әлемді таңда</div>
+<div id="labels"></div>
+
+<div id="dlg" class="hide">
+ <div class="who">✦ Ақсақал ✦</div>
+ <div id="dlgT"></div>
+ <div class="foot"><button class="btn" id="dlgB">Әрі қарай ▸</button></div>
+</div>
+
+<div id="quiz" class="hide">
+ <div class="hd"><span>ⓘ Ақсақалдың сұрағы</span><div class="prog" id="qP"></div><i id="qN">1/3</i></div>
+ <div id="qT"></div>
+ <div id="opts"></div>
+ <div id="qE" class="hide"><span id="qEx"></span><button class="btn" id="qNext">Келесі ▸</button></div>
+</div>
+
+<div id="modal" class="hide"><div id="card"></div></div>
+<div id="toast"></div>
+<div id="fade"></div>
+
+<script src="three.min.js"></script>
+<script src="game.js"></script>
+</body>
+</html>
